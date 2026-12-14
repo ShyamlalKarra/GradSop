@@ -13,3 +13,7 @@ Markers:
 
 Advisor paragraph (paragraph 2): UW = Tatlock (egg, Ruler); UT = Dillig (SyPet, Revamp).
 Both must stay at 2 pages; build with `pdflatex <file>.tex` inside the school folder.
+
+"I" vs "we" (Shyam's rule, both SoPs): joint work (VMCAI 2024, FSTTCS 2025, RSSRail 2019,
+Petri Nets 2020) is "we" / "my coauthors and I"; "I" only for work Shyam did alone
+(e.g. the EXPSPACE-hardness proof). Check every claim sentence against this.
