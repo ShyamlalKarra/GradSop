@@ -22,9 +22,9 @@
   Shyam Lal Karra \quad \textbar{} \quad University of Washington, Allen School \quad \textbar{} \quad Autumn 2027
 \par}\vspace{1pt}
 
-As a researcher, I want to develop methods for designing software that operates safely and behaves as intended. \ut{This goal is becoming harder: large language models are getting better at generating code that passes tests, but their ability to judge whether code is correct without executing it has improved more slowly~\cite{jiang}. This gap motivates my interest in pairing code generation with independent checks.} Li, Parsert, and Polgreen guide an enumerative synthesizer with LLM suggestions inside a counterexample-guided loop~\cite{llm-enum}, and Eniser et al.\ repair LLM code translations using counterexamples from differential fuzzing~\cite{flourine}.
+As a researcher, I want to develop methods for designing software that operates safely and behaves as intended. \ut{Secure computation makes this goal concrete. It lets parties compute on private data, for example to decide which of two bids is higher without revealing either bid, but it is expensive, and its cost depends on the shape of the circuit being computed. With garbled circuits, XOR gates are free while each AND gate costs two ciphertexts to send~\cite{garbling}. Finding a cheaper circuit that computes the same function is therefore a synthesis and rewriting problem in which guarantees matter: the optimized circuit must compute exactly the original function, and I want to know when no cheaper one remains.}
 
-What excites me about Professor Zachary Tatlock's work on \texttt{egg} and \texttt{Ruler} is that it supplies the next piece of this pattern for compilers: e-graphs keep many equivalent programs at once, so no rewrite commits too early, and equality saturation can infer the rewrite rules themselves~\cite{egg,ruler}. At UW, I hope to work with Professor Tatlock on compiler verification for AI-generated software, using these techniques where cost is concrete: in a garbled circuit, every AND gate costs two ciphertexts to send~\cite{garbling}. When can rewrite search stop with a guarantee that no cheaper circuit remains? How can a compiler safely use rewrite rules that a language model proposes? My PhD taught me to build sound and complete abstractions, the kind of guarantee my first question needs.
+What excites me about Professor Zachary Tatlock's work on \texttt{egg} and \texttt{Ruler} is that it gives rewriting the right tools for this problem: e-graphs keep many equivalent programs at once, so no rewrite commits too early, and equality saturation can infer the rewrite rules themselves~\cite{egg,ruler}. Logic rewriting and e-graphs have already been applied to such circuits~\cite{garbling,mcgarnagle,cuttracing}; what is missing is a guarantee about when the search can stop. At UW, I hope to work with Professor Tatlock on verified program optimization for secure-computation circuits. When can rewrite search stop with a guarantee that no cheaper circuit remains? Can rewrite rules synthesized for garbling cost be validated so that a compiler can use them safely? My PhD taught me to build sound and complete abstractions, the kind of guarantee my first question needs.
 
 \enlargethispage{27pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
 
@@ -59,7 +59,7 @@ When can rewrite search stop with a guarantee that further rewriting will yield 
 \textbf{The plan.}
 I would start with bounded Boolean circuit fragments and a fixed set of rewrites, accounting for shared gates when computing cost. I would test the bound against full saturation on small circuits and compare my prototype with greedy local rewriting and ordinary equality saturation under the same time budget. On secure-computation benchmarks such as stable matching, I would measure ciphertext count, optimization time, and peak memory~\cite{garbling}. If the bound works for AND count, I would ask whether it carries over to the FHE costs that de Castelnau et al.\ target~\cite{cuttracing}.
 
-Another direction I would like to explore is validating rewrite rules that language models propose, building on \texttt{Ruler}~\cite{ruler}, checking each candidate with a SAT solver, and replaying \texttt{egg}'s equivalence explanations~\cite{explanations} to check the final circuit.
+Another direction I would like to explore is using \texttt{Ruler}~\cite{ruler} to synthesize Boolean rewrite rules tuned to garbling cost, checking each rule with a SAT solver, and replaying \texttt{egg}'s equivalence explanations~\cite{explanations} to check the final circuit.
 
 \vspace{2pt}{\large\bfseries Teaching and Community Engagement\par}
 At Aalborg University, I supervised a master's project on compiler design through problem-based learning. That experience would help me mentor students at \old{UT Austin} \new{UW}. Inspired by my work with Ocan Sankur and \'Etienne Andr\'e and my visit to Nobuko Yoshida's group at Oxford, I would organize seminars across programming languages, verification, and security.
@@ -67,7 +67,7 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \vspace{2pt}{\large\bfseries Why a Second PhD at \old{UT Austin} \new{UW}?\par}
 \old{As LLMs play a growing role in program synthesis, I want to study how type systems can help them generate reliable code. To move from verifying timed systems to synthesizing software, I seek rigorous training in type theory and program semantics through courses such as CS 386L. In Professor Dillig's group, I would explore how types can restrict which records a generated method may modify. A second PhD would let me develop and publish this work while pursuing industry internships to test these ideas on production software. My verification experience and collaborative approach fit UT Austin's research culture.}
 
-\new{As LLMs write a growing share of software, I want to study how compilers can optimize the code they produce while still guaranteeing that it behaves as intended. To move from verifying timed systems to verified compilation, I seek rigorous training in program semantics, type theory, and term rewriting through graduate coursework at UW. A second PhD would let me develop and publish this work while pursuing industry internships to test these ideas on production compilers. My verification experience and collaborative approach fit UW's record of turning formal ideas into practical tools such as \texttt{egg} and \texttt{Ruler}.}
+\new{As secure computation moves into practice, I want to study how compilers can make it cheaper while still guaranteeing that the optimized program computes the same function. To move from verifying timed systems to verified compilation, I seek rigorous training in program semantics, type theory, and term rewriting through graduate coursework at UW. A second PhD would let me develop and publish this work while pursuing industry internships to test these ideas on production compilers. My verification experience and collaborative approach fit UW's record of turning formal ideas into practical tools such as \texttt{egg} and \texttt{Ruler}.}
 
 \begingroup
 \linespread{0.86}\footnotesize
@@ -80,22 +80,20 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \setlength{\multicolsep}{3pt}
 \renewcommand{\refname}{\large References}
 \begin{multicols}{2}
-\begin{thebibliography}{17}
+\begin{thebibliography}{14}
 \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
 \setlength{\parsep}{0pt}
 \interlinepenalty=10000
-\bibitem{jiang} J. Jiang, C. Park, J. Shen, and S. Kim.
-\href{https://aclanthology.org/2026.findings-emnlp.1634/}{Learning to Code by Learning to Verify: Execution-Grounded Co-Evolution of Code Generation and Self-Verification for Reliable Code LLMs}. Findings of EMNLP, 2026.
-\bibitem{llm-enum} Y. Li, J. Parsert, and E. Polgreen.
-\href{https://doi.org/10.1007/978-3-031-65630-9_15}{Guiding Enumerative Program Synthesis with Large Language Models}. CAV, 2024.
-\bibitem{flourine} H. F. Eniser et al.
-\href{https://arxiv.org/abs/2405.11514}{Towards Translating Real-World Code with LLMs: A Study of Translating to Rust}. arXiv:2405.11514, 2024.
+\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
+\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
 \bibitem{egg} M. Willsey et al.
 \href{https://doi.org/10.1145/3434304}{egg: Fast and Extensible Equality Saturation}. POPL, 2021.
 \bibitem{ruler} C. Nandi et al.
 \href{https://doi.org/10.1145/3485496}{Rewrite Rule Inference Using Equality Saturation}. OOPSLA, 2021.
-\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
-\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
+\bibitem{mcgarnagle}
+\href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
+\bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
+\href{https://arxiv.org/abs/2506.12883}{Cut Tracing with E-Graphs for Boolean FHE Circuit Synthesis}. EGRAPHS, 2025.
 \bibitem{alur-dill} R. Alur and D. L. Dill.
 \href{https://doi.org/10.1016/0304-3975(94)90010-8}{A Theory of Timed Automata}. Theoretical Computer Science, 1994.
 \bibitem{invariants} \textbf{\'E. Andr\'e, S. Jacobs, S. L. Karra, and O. Sankur.
@@ -110,10 +108,6 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
 \bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
 \href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
-\bibitem{mcgarnagle}
-\href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
-\bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
-\href{https://arxiv.org/abs/2506.12883}{Cut Tracing with E-Graphs for Boolean FHE Circuit Synthesis}. EGRAPHS, 2025.
 \bibitem{semantics} D. Suciu, Y. R. Wang, and Y. Zhang.
 \href{https://doi.org/10.4230/LIPIcs.ICDT.2025.11}{Semantic Foundations of Equality Saturation}. ICDT, 2025.
 \bibitem{explanations} \texttt{egg} documentation.
