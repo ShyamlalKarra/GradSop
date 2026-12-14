@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\definecolor{optionalblue}{HTML}{174FB1}
+\definecolor{parameterbrown}{HTML}{87451F}
+
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\linespread{0.87}\selectfont
+\setlength{\parskip}{1.5pt}
+
+{\centering
+  {\Large\bfseries Personal Statement}\\[4pt]
+  Shyam Lal Karra \quad \textbar{} \quad University of Washington, Allen School \quad \textbar{} \quad Autumn 2027
+\par}\vspace{1pt}
+
+As a researcher, I want to develop methods for designing software that operates safely and behaves as intended. Generative AI makes software changes easier to produce, which can widen the gap between how quickly I can generate code and how quickly I can establish that it meets its requirements~\cite{verification-debt}. This gap makes it more pressing to develop methods that provide guarantees about software behavior. Language models become far more reliable when a formal method checks their output. Li, Parsert, and Polgreen guide an enumerative synthesizer with LLM suggestions inside a counterexample-guided loop~\cite{llm-enum}, and Eniser et al.\ repair LLM code translations using counterexamples from differential fuzzing~\cite{flourine}.
+
+What excites me about Professor Zachary Tatlock's work on \texttt{egg} and \texttt{Ruler} is that it supplies the next piece of this pattern for compilers: e-graphs keep many equivalent programs at once, so no rewrite commits too early, and equality saturation can infer the rewrite rules themselves~\cite{egg,ruler}. At UW, I hope to work with Professor Tatlock on compiler verification for AI-generated software, using these techniques where cost is concrete: in a garbled circuit, every AND gate costs two ciphertexts to send~\cite{garbling}. When can rewrite search stop with a guarantee that no cheaper circuit remains? How can a compiler safely use rewrite rules that a language model proposes? My PhD taught me to build sound and complete abstractions, the kind of guarantee my first question needs.
+
+\enlargethispage{27pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
+
+
+I am completing my PhD at Saarland University and CISPA under Swen Jacobs and aim to defend in July 2027. My research focuses on formally verifying safety properties of \emph{timed networks}. \textcolor{optionalblue}{In these networks, programs exchange messages and decide when to act based on the values of their local real-valued clocks. I model these programs as \emph{timed automata}~\cite{alur-dill}.} \textcolor{parameterbrown}{In the \emph{parameterized} setting, I ask whether safety holds for any number of copies of the same program running concurrently~\cite{invariants}.} To verify local safety in a restricted class of timed networks, I helped design a sound and complete abstraction of their infinite state space. A single automaton captures exactly how one process can behave across all network sizes, so my prototype avoids constructing an exponentially large network (\href{https://doi.org/10.1007/978-3-031-50524-9_6}{\textcolor{optionalblue}{\textbf{VMCAI 2024}}})~\cite{dtn}. At CONCUR 2018, Abdulla et al. showed that universal safety is PSPACE-complete in the single-clock case but left open whether it remains decidable with multiple clocks~\cite{singleclock}. My coauthors and I resolved this open problem by proving an EXPSPACE upper bound for location reachability in timed networks with unrestricted clock invariants (\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{\textcolor{optionalblue}{\textbf{FSTTCS 2025}}})~\cite{invariants}. I implemented verification algorithms in C++ and Python and am building a symbolic verifier in TChecker. During these projects, I learned to formally model infinite-state systems, construct sound and complete abstractions for a given specification, and design and implement efficient algorithms. I want to apply these techniques to compiler optimization and verification at UW.
+
+Was this upper bound tight? Guided by the single-clock result, I spent several weeks trying to adapt the FSTTCS construction to use only polynomial space. When I built examples that forced my algorithm to retain more than polynomially many symbolic states, I began to ask whether this difficulty was inherent to the problem. I turned to Helmut Veith's work on the complexity of problems whose inputs are represented by small circuits~\cite{veith}. I wondered how much information a small collection of clocks could encode. I developed a reduction that uses multiple clocks to simulate a Turing machine with an exponentially long tape. The resulting EXPSPACE lower bound matches the upper bound and forms the core of my manuscript for ICALP 2027. In this project, I developed a two-phase strategy for deciding which of two competing hypotheses to pursue. First, I tried to prove the stronger upper bound (by adapting the FSTTCS construction to run in PSPACE). When that attempt stalled, I used counterexamples to my approach to guide a different proof (establishing EXPSPACE-hardness). I want to refine this approach through research on program optimization and verification at UW.
+
+I enjoy exploring how theory from one field can help solve problems in another. In \href{https://www.wisdom.weizmann.ac.il/~oded/PSX/concZK.pdf}{\textcolor{optionalblue}{Goldreich's work on concurrent zero knowledge}}, an adversarial verifier can interleave messages across several sessions with the same prover. Goldreich first uses timing constraints to group sessions into blocks and bound how many blocks can overlap. He then uses this bound in a cryptographic proof that the protocol remains zero knowledge. My work focuses solely on scheduling. Can I model the prover's delays and timeouts in a timed network and automatically verify the overlap bound for every allowed schedule? I hope to pursue similar interdisciplinary questions at UW.
+
+Earlier, at Aalborg University, I worked on strategy synthesis. \textcolor{parameterbrown}{I modeled railway scheduling as a stochastic timed game in Uppaal Stratego, synthesized collision-free strategies, and used reinforcement learning to reduce travel time on models of Aalborg and Lyngby stations~\cite{rail}.} I co-developed an on-the-fly algorithm for solving strictly alternating games and applied it to Petri net games~\cite{games}. As I explain next, I would bring this experience with large state spaces to rewrite search.
+
+\newpage
+\linespread{0.88}\enlargethispage{15pt}\selectfont
+\setlength{\parskip}{1.4pt}
+{\Large\bfseries Research Directions\par}
+Among the directions I would like to explore, I would focus first on \textbf{knowing when to stop rewrite search for garbled circuits}.
+
+\textbf{Setting and cost.}
+In secure two-party computation, two parties compute a function together without revealing their inputs to each other, for example to decide which of two bids is higher. With garbled circuits, the function is written as a Boolean circuit that one party encrypts and sends to the other. The main cost is how much data is sent. With Free-XOR and half-gates, XOR gates are free, while each AND gate costs two ciphertexts~\cite{garbling}. So a circuit with fewer AND gates makes the protocol cheaper. Other settings measure cost differently: in secret-sharing protocols the number of communication rounds matters, and in fully homomorphic encryption (FHE) the multiplicative depth matters.
+
+\textbf{Prior work.}
+Yu, Marakkalage, and De Micheli show that greedily replacing small circuit fragments with equivalent implementations can reduce garbling cost~\cite{garbling}. A greedy rewrite commits to one choice at a time, so an early rewrite can rule out a better one later. In \emph{egg: Fast and Extensible Equality Saturation}, Willsey et al.\ use e-graphs to keep equivalent forms available so that later rewrites can build on either one~\cite{egg}. McGarnagle, a small learning prototype, applies \texttt{egg} to Yao garbled circuits to increase the share of free XOR gates; its README notes that optimization is slow on large circuits such as SHA-256~\cite{mcgarnagle}. In a related setting, de Castelnau et al.\ apply e-graphs to XOR-AND graphs for FHE, where cost is multiplicative complexity and depth rather than AND count. They record equivalences found by existing cut-based rewriting instead of running full equality saturation, because full saturation grows rapidly even on a full adder~\cite{cuttracing}.
+
+\textbf{The gap.}
+Neither approach tells us when the search is done. Full saturation can grow too large to finish, and stopping early gives no guarantee that a cheaper circuit was not missed.
+
+\textbf{The question.}
+When can rewrite search stop with a guarantee that further rewriting will yield no cheaper circuit? In \emph{Semantic Foundations of Equality Saturation}, Suciu, Wang, and Zhang give a sufficient condition for termination~\cite{semantics}. Within a fragment where full saturation terminates, can a lower bound on the garbling cost attainable through the remaining rewrites certify that the current circuit is already optimal relative to those rules?
+
+\textbf{The plan.}
+I would start with bounded Boolean circuit fragments and a fixed set of rewrites, accounting for shared gates when computing cost. I would test the bound against full saturation on small circuits and compare my prototype with greedy local rewriting and ordinary equality saturation under the same time budget. On secure-computation benchmarks such as stable matching, I would measure ciphertext count, optimization time, and peak memory~\cite{garbling}. If the bound works for AND count, I would ask whether it carries over to the FHE costs that de Castelnau et al.\ target~\cite{cuttracing}.
+
+Another direction I would like to explore is validating rewrite rules that language models propose, building on \texttt{Ruler}~\cite{ruler}, checking each candidate with a SAT solver, and replaying \texttt{egg}'s equivalence explanations~\cite{explanations} to check the final circuit.
+
+\vspace{2pt}{\large\bfseries Teaching and Community Engagement\par}
+At Aalborg University, I supervised a master's project on compiler design through problem-based learning. That experience would help me mentor students at UW. Inspired by my work with Ocan Sankur and \'Etienne Andr\'e and my visit to Nobuko Yoshida's group at Oxford, I would organize seminars across programming languages, verification, and security.
+
+\vspace{2pt}{\large\bfseries Why a Second PhD at UW?\par}
+As LLMs write a growing share of software, I want to study how compilers can optimize the code they produce while still guaranteeing that it behaves as intended. To move from verifying timed systems to verified compilation, I seek rigorous training in program semantics, type theory, and term rewriting through graduate coursework at UW. A second PhD would let me develop and publish this work while pursuing industry internships to test these ideas on production compilers. My verification experience and collaborative approach fit UW's record of turning formal ideas into practical tools such as \texttt{egg} and \texttt{Ruler}.
+
+\begingroup
+\linespread{0.86}\footnotesize
+\setlength{\columnsep}{9pt}
+\setlength{\labelsep}{3pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{1pt}{2pt}{\large\bfseries}}
+\makeatother
+\setlength{\multicolsep}{3pt}
+\renewcommand{\refname}{\large References}
+\begin{multicols}{2}
+\begin{thebibliography}{17}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\bibitem{verification-debt}
+\href{https://cacm.acm.org/blogcacm/verification-debt-when-generative-ai-speeds-change-faster-than-proof/}{Verification Debt: When Generative AI Speeds Change Faster Than Proof}. Blog@CACM, January 2026.
+\bibitem{llm-enum} Y. Li, J. Parsert, and E. Polgreen.
+\href{https://doi.org/10.1007/978-3-031-65630-9_15}{Guiding Enumerative Program Synthesis with Large Language Models}. CAV, 2024.
+\bibitem{flourine} H. F. Eniser et al.
+\href{https://arxiv.org/abs/2405.11514}{Towards Translating Real-World Code with LLMs: A Study of Translating to Rust}. arXiv:2405.11514, 2024.
+\bibitem{egg} M. Willsey et al.
+\href{https://doi.org/10.1145/3434304}{egg: Fast and Extensible Equality Saturation}. POPL, 2021.
+\bibitem{ruler} C. Nandi et al.
+\href{https://doi.org/10.1145/3485496}{Rewrite Rule Inference Using Equality Saturation}. OOPSLA, 2021.
+\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
+\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
+\bibitem{alur-dill} R. Alur and D. L. Dill.
+\href{https://doi.org/10.1016/0304-3975(94)90010-8}{A Theory of Timed Automata}. Theoretical Computer Science, 1994.
+\bibitem{invariants} \textbf{\'E. Andr\'e, S. Jacobs, S. L. Karra, and O. Sankur.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{Parameterized Verification of Timed Networks with Clock Invariants}. FSTTCS, 2025.}
+\bibitem{dtn} \textbf{\'E. Andr\'e, P. Eichler, S. Jacobs, and S. L. Karra.
+\href{https://doi.org/10.1007/978-3-031-50524-9_6}{Parameterized Verification of Disjunctive Timed Networks}. VMCAI, 2024.}
+\bibitem{singleclock} P. A. Abdulla et al.
+\href{https://doi.org/10.4230/LIPIcs.CONCUR.2018.6}{Universal Safety for Timed Petri Nets is PSPACE-complete}. CONCUR, 2018.
+\bibitem{veith} H. Veith.
+\href{https://doi.org/10.1006/inco.1997.2696}{Succinct Representation, Leaf Languages, and Projection Reductions}. \emph{Information and Computation}, 142(2), 1998.
+\bibitem{rail} \textbf{S. L. Karra, K. G. Larsen, F. Lorber, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
+\bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
+\bibitem{mcgarnagle}
+\href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
+\bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
+\href{https://arxiv.org/abs/2506.12883}{Cut Tracing with E-Graphs for Boolean FHE Circuit Synthesis}. EGRAPHS, 2025.
+\bibitem{semantics} D. Suciu, Y. R. Wang, and Y. Zhang.
+\href{https://doi.org/10.4230/LIPIcs.ICDT.2025.11}{Semantic Foundations of Equality Saturation}. ICDT, 2025.
+\bibitem{explanations} \texttt{egg} documentation.
+\href{https://docs.rs/egg/latest/egg/tutorials/_03_explanations/index.html}{Explanations tutorial}.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+
+\end{document}
