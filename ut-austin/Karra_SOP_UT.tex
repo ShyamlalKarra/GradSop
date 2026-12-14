@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\definecolor{optionalblue}{HTML}{174FB1}
+\definecolor{parameterbrown}{HTML}{87451F}
+
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+\linespread{0.87}\selectfont
+\setlength{\parskip}{1.5pt}
+
+{\centering
+  {\Large\bfseries Statement of Purpose}\\[4pt]
+  Shyam Lal Karra \quad \textbar{} \quad Fall 2027 Applicant, Computer Science PhD, UT Austin
+\par}\vspace{1pt}
+
+As a researcher, I want to develop methods for designing software that operates safely and behaves as intended. Generative AI makes software changes easier to produce, which can widen the gap between how quickly I can generate code and how quickly I can establish that it meets its requirements~\cite{verification-debt}. This gap makes it more pressing to develop methods that provide guarantees about software behavior. A \emph{specification} states what the software is required to do. \emph{Program verification} checks whether an existing program satisfies its specification, while \emph{program synthesis} uses the specification to guide the construction of a program that satisfies it. For example, Mishra and Jagannathan use specifications of library operations to guide the search for a program that combines them~\cite{mishra-jagannathan}.
+
+At UT Austin, I want to work with Professor I\c{s}\i{}l Dillig on using program analysis and synthesis to build software that behaves as intended. I am particularly interested in two problems. How can I reduce communication in secure computation while preserving privacy? How can I rewrite libraries while preserving the behavior callers rely on?
+
+\enlargethispage{15pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
+
+
+I am completing my PhD at Saarland University and CISPA under Swen Jacobs and aim to defend in July 2027. My research focuses on formally verifying safety properties of \emph{timed networks}. \textcolor{optionalblue}{In these networks, programs exchange messages and decide when to act based on the values of their local real-valued clocks. I model these programs as \emph{timed automata}~\cite{alur-dill}.} \textcolor{parameterbrown}{In the \emph{parameterized} setting, I ask whether safety holds for any number of copies of the same program running concurrently~\cite{invariants}.} To verify local safety in a restricted class of timed networks, I helped design a sound and complete abstraction of their infinite state space. A single automaton captures exactly how one process can behave across all network sizes, so my prototype avoids constructing an exponentially large network (\href{https://doi.org/10.1007/978-3-031-50524-9_6}{\textcolor{optionalblue}{\textbf{VMCAI 2024}}})~\cite{dtn}. At CONCUR 2018, Abdulla et al. showed that universal safety is PSPACE-complete in the single-clock case but left open whether it remains decidable with multiple clocks~\cite{singleclock}. My coauthors and I resolved this open problem by proving an EXPSPACE upper bound for location reachability in timed networks with unrestricted clock invariants (\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{\textcolor{optionalblue}{\textbf{FSTTCS 2025}}})~\cite{invariants}. I implemented verification algorithms in C++ and Python and am building a symbolic verifier in TChecker. During these projects, I learned to formally model infinite-state systems, construct sound and complete abstractions for a given specification, and design and implement efficient algorithms. I want to apply these techniques to program analysis and synthesis at UT Austin.
+
+Was this upper bound tight? Guided by the single-clock result, I spent several weeks trying to adapt the FSTTCS construction to use only polynomial space. When I built examples that forced my algorithm to retain more than polynomially many symbolic states, I began to ask whether this difficulty was inherent to the problem. I turned to Helmut Veith's work on the complexity of problems whose inputs are represented by small circuits~\cite{veith}. I wondered how much information a small collection of clocks could encode. I developed a reduction that uses multiple clocks to simulate a Turing machine with an exponentially long tape. The resulting EXPSPACE lower bound matches the upper bound and forms the core of my manuscript for ICALP 2027. In this project, I developed a two-phase strategy for deciding which of two competing hypotheses to pursue. First, I tried to prove the stronger upper bound (by adapting the FSTTCS construction to run in PSPACE). When that attempt stalled, I used counterexamples to my approach to guide a different proof (establishing EXPSPACE-hardness). I want to refine this approach through research in program analysis and synthesis at UT Austin.
+
+I enjoy exploring how theory from one field can help solve problems in another. In \href{https://www.wisdom.weizmann.ac.il/~oded/PSX/concZK.pdf}{\textcolor{optionalblue}{Goldreich's work on concurrent zero knowledge}}, an adversarial verifier can interleave messages across several sessions with the same prover. Goldreich first uses timing constraints to group sessions into blocks and bound how many blocks can overlap. He then uses this bound in a cryptographic proof that the protocol remains zero knowledge. My work focuses solely on scheduling. Can I model the prover's delays and timeouts in a timed network and automatically verify the overlap bound for every allowed schedule? I hope to pursue similar interdisciplinary questions at UT Austin.
+
+Earlier, at Aalborg University, I worked on strategy synthesis. \textcolor{parameterbrown}{I modeled railway scheduling as a stochastic timed game in Uppaal Stratego, synthesized collision-free strategies, and used reinforcement learning to reduce travel time on models of Aalborg and Lyngby stations~\cite{rail}.} I co-developed an on-the-fly algorithm for solving strictly alternating games and applied it to Petri net games~\cite{games}. As I explain in the next section, I would use my Petri net experience to adapt Professor Dillig's \texttt{SyPet} to reduce communication in secure computation.
+
+\newpage
+\linespread{0.88}\enlargethispage{15pt}\selectfont
+\setlength{\parskip}{1.4pt}
+{\Large\bfseries Research Directions\par}
+{\bfseries\itshape Synthesis for Secure Multiparty Computation\par}
+At UT Austin, I would like to explore how program synthesis can improve the efficiency of secure multiparty computation (MPC). MPC allows parties to compute a joint result while keeping their inputs private, but communication between parties can be expensive~\cite{mpc}. Consider two companies that want to determine which received the lower supplier quote. Each can compute its minimum locally and use MPC only to compare the two minima, following the approach illustrated in \texttt{Viaduct}~\cite{viaduct}. Can a synthesizer discover this division of work from a specification while minimizing communication and preserving privacy?
+
+I would treat this as a search for a sequence of library calls. For example, the synthesizer could combine two calls to a local minimum function with one call to a secure comparison. To find such combinations, I would adapt the Petri-net search that Professor Dillig and her coauthors developed for \texttt{SyPet}~\cite{sypet}. Places represent data types and transitions represent library calls. I would check each plan for correctness and privacy~\cite{acay} and compare communication costs under the same security assumptions and preprocessing budget. \textcolor{parameterbrown}{Drawing on \texttt{CODA} and \texttt{Zequal}~\cite{coda,zequal}, I would later explore how to verify a circuit that lets a company prove it used the minimum of its committed list without revealing that value.}
+
+\vspace{2pt}{\bfseries\itshape Verified Refactoring\par}
+How can large language models (LLMs) rewrite existing code while preserving its behavior? Professor Dillig's \texttt{Revamp}~\cite{revamp} synthesizes and verifies rewrites when a library changes how it stores data. \texttt{FLOURINE}~\cite{flourine} helps LLMs correct Rust translations using counterexamples found through differential fuzzing. I would adapt my work on sound and complete abstractions to infer which records a method may change. Does showing an LLM their expected values help it fix more rewrites than the failing input alone?
+
+\vspace{2pt}{\large\bfseries Teaching and Community Engagement\par}
+At Aalborg University, I supervised a master's project on compiler design through problem-based learning. That experience would help me mentor students at UT Austin. Inspired by my work with Ocan Sankur and \'Etienne Andr\'e and my visit to Nobuko Yoshida's group at Oxford, I would organize seminars across programming languages, verification, and security.
+
+\vspace{2pt}{\large\bfseries Why a Second PhD at UT Austin?\par}
+As LLMs play a growing role in program synthesis, I want to study how type systems can help them generate reliable code. To move from verifying timed systems to synthesizing software, I seek rigorous training in type theory and program semantics through courses such as CS 386L. In Professor Dillig's group, I would explore how types can restrict which records a generated method may modify. A second PhD would let me develop and publish this work while pursuing industry internships to test these ideas on production software. My verification experience and collaborative approach fit UT Austin's research culture.
+
+\begingroup
+\linespread{0.86}\footnotesize
+\setlength{\columnsep}{9pt}
+\setlength{\labelsep}{3pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{1pt}{2pt}{\large\bfseries}}
+\makeatother
+\setlength{\multicolsep}{3pt}
+\renewcommand{\refname}{\large References}
+\begin{multicols}{2}
+\begin{thebibliography}{17}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\bibitem{verification-debt}
+\href{https://cacm.acm.org/blogcacm/verification-debt-when-generative-ai-speeds-change-faster-than-proof/}{Verification Debt: When Generative AI Speeds Change Faster Than Proof}. Blog@CACM, January 2026.
+\bibitem{mishra-jagannathan} A. Mishra and S. Jagannathan.
+\href{https://doi.org/10.1145/3563310}{Specification-Guided Component-Based Synthesis from Effectful Libraries}. OOPSLA, 2022.
+\bibitem{alur-dill} R. Alur and D. L. Dill.
+\href{https://doi.org/10.1016/0304-3975(94)90010-8}{A Theory of Timed Automata}. Theoretical Computer Science, 1994.
+\bibitem{dtn} \textbf{\'E. Andr\'e, P. Eichler, S. Jacobs, and S. L. Karra.
+\href{https://doi.org/10.1007/978-3-031-50524-9_6}{Parameterized Verification of Disjunctive Timed Networks}. VMCAI, 2024.}
+\bibitem{singleclock} P. A. Abdulla et al.
+\href{https://doi.org/10.4230/LIPIcs.CONCUR.2018.6}{Universal Safety for Timed Petri Nets is PSPACE-complete}. CONCUR, 2018.
+\bibitem{invariants} \textbf{\'E. Andr\'e, S. Jacobs, S. L. Karra, and O. Sankur.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{Parameterized Verification of Timed Networks with Clock Invariants}. FSTTCS, 2025.}
+\bibitem{veith} H. Veith.
+\href{https://doi.org/10.1006/inco.1997.2696}{Succinct Representation, Leaf Languages, and Projection Reductions}. \emph{Information and Computation}, 142(2), 1998.
+\bibitem{rail} \textbf{S. L. Karra, K. G. Larsen, F. Lorber, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
+\bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
+\bibitem{mpc} D. Evans, V. Kolesnikov, and M. Rosulek.
+\href{https://doi.org/10.1561/3300000019}{A Pragmatic Introduction to Secure Multi-Party Computation}. Now Publishers, 2018.
+\bibitem{viaduct} C. Acay, R. Recto, J. Gancher, A. C. Myers, and E. Shi.
+\href{https://www.cs.cornell.edu/andru/papers/viaduct/}{Viaduct: An Extensible, Optimizing Compiler for Secure Distributed Programs}. PLDI, 2021.
+\bibitem{sypet} Y. Feng, R. Martins, Y. Wang, I. Dillig, and T. W. Reps.
+\href{https://doi.org/10.1145/3093333.3009851}{Component-Based Synthesis for Complex APIs}. POPL, 2017.
+\bibitem{acay} C. Acay, J. Gancher, R. Recto, and A. C. Myers.
+\href{https://doi.org/10.1109/CSF61375.2024.00021}{Secure Synthesis of Distributed Cryptographic Applications}. CSF, 2024.
+\bibitem{coda} J. Liu et al.
+\href{https://eprint.iacr.org/2023/547}{Certifying Zero-Knowledge Circuits with Refinement Types}. IEEE Security and Privacy, 2024.
+\bibitem{zequal} J. Stephens, S. Pailoor, and I. Dillig.
+\href{https://eprint.iacr.org/2025/916}{Automated Verification of Consistency in Zero-Knowledge Proof Circuits}. IACR ePrint 2025/916.
+\bibitem{revamp} S. Pailoor, Y. Wang, and I. Dillig.
+\href{https://doi.org/10.1145/3632870}{Semantic Code Refactoring for Abstract Data Types}. POPL, 2024.
+\bibitem{flourine} H. F. Eniser et al.
+\href{https://arxiv.org/abs/2405.11514}{Towards Translating Real-World Code with LLMs: A Study of Translating to Rust}. arXiv:2405.11514, 2024.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+
+\end{document}
