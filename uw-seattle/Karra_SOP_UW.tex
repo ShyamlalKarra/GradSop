@@ -111,20 +111,29 @@ As LLMs play a growing role in program synthesis, I want to study how type syste
 {\Large\bfseries University of Washington Research Directions\par}
 \vspace{5pt}
 
-\textbf{Knowing when to stop rewrite search for garbled circuits.}
-In secure two-party computation, two parties compute a function together without revealing their inputs to each other, for example to decide which of two bids is higher. With garbled circuits, the function is written as a Boolean circuit that one party encrypts and sends to the other. The main cost is how much data is sent. With Free-XOR and half-gates, XOR gates are free, while each AND gate costs two ciphertexts~\cite{garbling}. So a circuit with fewer AND gates makes the protocol cheaper. Other settings measure cost differently: in secret-sharing protocols the number of communication rounds matters, and in fully homomorphic encryption the multiplicative depth matters. Yu, Marakkalage, and De Micheli show that greedily replacing small circuit fragments with equivalent implementations can reduce garbling cost~\cite{garbling}. The McGarnagle prototype already applies \texttt{egg} to Yao garbled circuits~\cite{mcgarnagle}, and de Castelnau et al.\ show how quickly unguided equality saturation can grow on related circuits for fully homomorphic encryption~\cite{cuttracing}.
+Among the directions I would like to explore, I would focus first on \textbf{knowing when to stop rewrite search for garbled circuits}.
 
-In \emph{egg: Fast and Extensible Equality Saturation}, Willsey et al.\ use e-graphs to keep equivalent forms available so that later rewrites can build on either one~\cite{egg}. I want to study when this search can stop with a guarantee that further rewriting will yield no cheaper circuit.
+\textbf{Setting and cost.}
+In secure two-party computation, two parties compute a function together without revealing their inputs to each other, for example to decide which of two bids is higher. With garbled circuits, the function is written as a Boolean circuit that one party encrypts and sends to the other. The main cost is how much data is sent. With Free-XOR and half-gates, XOR gates are free, while each AND gate costs two ciphertexts~\cite{garbling}. So a circuit with fewer AND gates makes the protocol cheaper. Other settings measure cost differently: in secret-sharing protocols the number of communication rounds matters, and in fully homomorphic encryption (FHE) the multiplicative depth matters.
 
-I would start with bounded Boolean circuit fragments and a fixed set of rewrites, accounting for shared gates when computing cost. In \emph{Semantic Foundations of Equality Saturation}, Suciu, Wang, and Zhang give a sufficient condition for termination~\cite{semantics}. Within a fragment where full saturation terminates, I would ask whether a lower bound on the garbling cost attainable through the remaining rewrites can certify that the current circuit is already optimal relative to those rules. I would test the bound against full saturation on small circuits and compare my prototype with greedy local rewriting and ordinary equality saturation under the same time budget. On secure voting and stable-matching benchmarks, I would measure ciphertext count, optimization time, and peak memory~\cite{garbling}.
+\textbf{Prior work.}
+Yu, Marakkalage, and De Micheli show that greedily replacing small circuit fragments with equivalent implementations can reduce garbling cost~\cite{garbling}. A greedy rewrite commits to one choice at a time, so an early rewrite can rule out a better one later. In \emph{egg: Fast and Extensible Equality Saturation}, Willsey et al.\ use e-graphs to keep equivalent forms available so that later rewrites can build on either one~\cite{egg}. McGarnagle, a small learning prototype, applies \texttt{egg} to Yao garbled circuits to increase the share of free XOR gates; its README notes that optimization is slow on large circuits such as SHA-256~\cite{mcgarnagle}. In a related setting, de Castelnau et al.\ apply e-graphs to XOR-AND graphs for FHE, where cost is multiplicative complexity and depth rather than AND count. They record equivalences found by existing cut-based rewriting instead of running full equality saturation, because full saturation grows rapidly even on a full adder~\cite{cuttracing}.
 
-\textbf{Synthesizing and validating compiler rewrites.}
-In \emph{Rewrite Rule Inference Using Equality Saturation}, Nandi et al.\ show how \texttt{Ruler} uses e-graphs to synthesize compact sets of rewrite rules~\cite{ruler}. Building on this work, I would compare Boolean rules synthesized by systematic search with candidates proposed by a language model. I would use SAT to check candidate identities and measure whether the validated rules reduce garbling cost at the same optimization budget. I would also investigate how an independent checker could replay \texttt{egg}'s equivalence explanations to verify that the extracted circuit computes the original Boolean function~\cite{explanations}.
+\textbf{The gap.}
+Neither approach tells us when the search is done. Full saturation can grow too large to finish, and stopping early gives no guarantee that a cheaper circuit was not missed.
+
+\textbf{The question.}
+When can rewrite search stop with a guarantee that further rewriting will yield no cheaper circuit? In \emph{Semantic Foundations of Equality Saturation}, Suciu, Wang, and Zhang give a sufficient condition for termination~\cite{semantics}. Within a fragment where full saturation terminates, can a lower bound on the garbling cost attainable through the remaining rewrites certify that the current circuit is already optimal relative to those rules?
+
+\textbf{The plan.}
+I would start with bounded Boolean circuit fragments and a fixed set of rewrites, accounting for shared gates when computing cost. I would test the bound against full saturation on small circuits and compare my prototype with greedy local rewriting and ordinary equality saturation under the same time budget. On secure-computation benchmarks such as stable matching, I would measure ciphertext count, optimization time, and peak memory~\cite{garbling}. If the bound works for AND count, I would ask whether it carries over to the FHE costs that de Castelnau et al.\ target~\cite{cuttracing}.
+
+Another direction I would like to explore is validating rewrite rules that language models propose, building on \texttt{Ruler}~\cite{ruler}, checking each candidate with a SAT solver, and replaying \texttt{egg}'s equivalence explanations~\cite{explanations} to check the final circuit.
 
 \footnotesize
 \renewcommand{\refname}{\large References for the UW Research Directions}
 \begin{thebibliography}{24}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{0pt}
 \bibitem[18]{egg}
 M. Willsey et al.
 \href{https://arxiv.org/abs/2004.03082}{egg: Fast and Extensible Equality Saturation}.
