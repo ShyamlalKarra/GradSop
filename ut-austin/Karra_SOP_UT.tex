@@ -8,6 +8,7 @@
 \IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{\newcommand{\sout}[1]{#1}}
 \newcommand{\old}[1]{\textcolor{red}{\sout{#1}}}
 \newcommand{\new}[1]{\textcolor{teal}{#1}}
+\newcommand{\mycite}[1]{\textcolor{optionalblue}{\cite{#1}}} % own papers: blue citation numbers
 \newcommand{\added}[1]{\textcolor{violet}{#1}} % purple: newly added text, for Shyam to review
 \newcommand{\uw}[1]{\textcolor{violet}{#1}} % purple: change to carry over to UW
 \usepackage[hidelinks]{hyperref}
@@ -23,10 +24,10 @@
  Shyam Lal Karra \quad \textbar{} \quad Fall 2027 Applicant, Computer Science PhD, UT Austin
 \par}\vspace{1pt}
 
-As a researcher, I develop methods for ensuring that software that operates safely and behaves as intended. Generative AI makes software changes easier to produce, which can widen the gap between how quickly I can generate code and how quickly I can establish that it meets its requirements~\cite{verification-debt}. This gap makes it more pressing to develop methods that provide guarantees about software behavior. A \emph{specification} states what the software is required to do. \emph{Program verification} checks whether an existing program satisfies its specification, while \emph{program synthesis} uses the specification to guide the construction of a program that satisfies it. 
+As a researcher, I develop methods for ensuring that software operates safely and behaves as intended. Generative AI makes software changes easier to produce, which can widen the gap between how quickly I can generate code and how quickly I can establish that it meets its requirements~\cite{verification-debt}. This gap makes it more pressing to develop methods that provide guarantees about software behavior. A \emph{specification} states what the software is required to do. \emph{Program verification} checks whether an existing program satisfies its specification, while \emph{program synthesis} uses the specification to guide the construction of a program that satisfies it. 
 
 
-\added{I am applying to UT Austin to pursue a second PhD with Professor I\c{s}\i{}l Dillig, using program analysis and synthesis to build software that behaves as intended. My current PhD focuses on verifying infinite-state systems; building on it, I am eager to take on harder and more ambitious problems, where the goal is to construct correct programs rather than only check them. My initial direction is to synthesize secure computations that need less communication by building on her \texttt{SyPet}~\cite{sypet}: its type-directed search over library calls could decide which steps each party runs locally and which it runs jointly under secure multiparty computation. My work on Petri-net games at Aalborg prepares me for this search.}
+\added{I am applying to UT Austin to pursue a second PhD with Professor I\c{s}\i{}l Dillig, using program analysis and synthesis to build software that behaves as intended. My current PhD focuses on verifying infinite-state systems, such as networks of arbitrarily many timed processes, against safety and reachability specifications~\mycite{dtn,invariants}; building on it, I am eager to take on harder and more ambitious problems, where the goal is to construct correct programs rather than only check them. My initial direction is to synthesize secure computations that need less communication by building on her \texttt{SyPet}~\cite{sypet}: its type-directed search over library calls could decide which steps each party runs locally and which it runs jointly under secure multiparty computation. My work on Petri-net games at Aalborg~\mycite{games} prepares me for this search.}
 
 \enlargethispage{27pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
 
