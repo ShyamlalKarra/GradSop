@@ -21,3 +21,7 @@ Petri Nets 2020) is "we" / "my coauthors and I"; "I" only for work Shyam did alo
 
 After every edit: rebuild, push, and send the PDF to Shyam rendered (display=render) so the
 latest version opens in the side panel.
+
+Final clean PDFs (no review colors; own papers blue, other links black but clickable):
+run `python3 make_final.py` after any edit. It writes `<school>/<name>_final.tex/.pdf`
+from the working (marked-up) files. Never edit the `_final.tex` files by hand.
