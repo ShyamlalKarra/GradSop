@@ -4,7 +4,7 @@ citation numbers, bibliography entries), other citations/links black but clickab
 Usage: python3 make_final.py  (writes <school>/<name>_final.tex and builds the PDF)"""
 import re, subprocess, os
 OWN = {"games", "dtn", "invariants", "rail"}
-FILES = [("uw-seattle", "Karra_SOP_UW"), ("ut-austin", "Karra_SOP_UT")]
+FILES = [("uw-seattle", "Karra_SOP_UW"), ("ut-austin", "Karra_SOP_UT"), ("portland-state", "Karra_SOP_PSU")]
 CLEAN = r"""
 % ---- final clean version: no review colors ----
 \renewcommand{\new}[1]{#1}

@@ -1,0 +1,134 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{multicol}
+\usepackage{xcolor}
+\definecolor{optionalblue}{HTML}{174FB1}
+\definecolor{parameterbrown}{HTML}{87451F}
+
+\usepackage[normalem]{ulem}
+\newcommand{\old}[1]{\textcolor{red}{\sout{#1}}}
+\newcommand{\new}[1]{\textcolor{teal}{#1}}
+\newcommand{\ut}[1]{\textcolor{violet}{#1}} % purple: change to carry over to UT Austin
+\usepackage[colorlinks=true,citecolor=black,linkcolor=black,urlcolor=black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+
+% ---- final clean version: no review colors ----
+\renewcommand{\new}[1]{#1}
+\providecommand{\ut}[1]{#1}\renewcommand{\ut}[1]{#1}
+\providecommand{\uw}[1]{#1}\renewcommand{\uw}[1]{#1}
+\providecommand{\added}[1]{#1}\renewcommand{\added}[1]{#1}
+\definecolor{parameterbrown}{HTML}{000000}
+\begin{document}
+\pagestyle{empty}
+\linespread{0.96}\selectfont
+\setlength{\parskip}{4pt}
+
+{\centering
+  {\Large\bfseries Statement of Purpose}\\[4pt]
+  Shyam Lal Karra \quad \textbar{} \quad Portland State University, Computer Science PhD \quad \textbar{} \quad Fall 2027
+\par}\vspace{3pt}\hrule\vspace{4pt}
+
+As a researcher\ut{ in formal methods}, I develop \ut{techniques} for ensuring that software operates safely and behaves as intended. Two subfields of formal methods serve this goal: \emph{program verification} checks whether an existing program meets its \emph{specification}, a desired property the program has to satisfy, while \emph{program synthesis} constructs a program or transforms programs so that they satisfy it.
+
+\ut{My work so far has focused on verification and synthesis with formal guarantees for safety of concurrent systems: synthesizing safe strategies against an adversarial environment} (\href{https://doi.org/10.1007/978-3-030-51831-8_6}{\textcolor{optionalblue}{\textbf{Petri Nets 2020}}}), \ut{verifying safety in time-sensitive settings} (\href{https://doi.org/10.1007/978-3-031-50524-9_6}{\textcolor{optionalblue}{\textbf{VMCAI 2024}}}, \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{\textcolor{optionalblue}{\textbf{FSTTCS 2025}}}), \ut{and synthesizing safe and time-optimal controllers in settings that combine both} (\href{https://doi.org/10.1007/978-3-030-18744-6_7}{\textcolor{optionalblue}{\textbf{RSSRail 2019}}}). Building on this work, I am applying to \ut{Portland State} to pursue a second PhD\ut{, with the aim of working with Professor Andrew Tolmach on verified and secure compilation.} \ut{One more ambitious direction within it that I want to pursue is synthesizing communication-cost-optimal compilers for secure multiparty computation (MPC)~\cite{acay}, with a proof that the compiled program remains correct and private, which I explain in the Research Directions section below}.
+
+\par\vspace{6pt}{\Large\bfseries Research Background}\par\vspace{4pt}
+
+I am completing my PhD at Saarland University and CISPA under Swen Jacobs and aim to defend in July 2027. \ut{Our research focuses on safety of \emph{\ut{(parameterized)} timed networks}: \ut{checking whether any process in a network of any size, made of copies of the same program, each deciding when to act based on its local real-valued clocks and modeled as a timed automaton~\cite{alur-dill}, can reach a bad state.} We started with a restricted form in which the underlying timed automata may have multiple clocks but obey syntactic restrictions; for this class, we designed a sound and complete abstraction of its infinite state space.} \ut{We construct one summary automaton that captures exactly} how one process can behave across all network sizes, so our prototype avoids constructing an exponentially large network (\href{https://doi.org/10.1007/978-3-031-50524-9_6}{\textcolor{optionalblue}{\textbf{VMCAI 2024}}}). \ut{In contrast,} at CONCUR 2018, Abdulla et al. \ut{allowed timed automata without syntactic restrictions but with only one clock, and} showed that universal safety is PSPACE-complete in \ut{this} single-clock case but left open whether it remains decidable with multiple clocks~\cite{singleclock}. We resolved this open problem \ut{for general timed automata with multiple clocks} by proving an EXPSPACE upper bound for location reachability in timed networks with unrestricted clock invariants (\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{\textcolor{optionalblue}{\textbf{FSTTCS 2025}}}). We implemented verification algorithms in C++ and Python and are building a symbolic verifier in TChecker. During these projects, we learned to formally model infinite-state systems, construct sound and complete abstractions for a given specification, and design and implement efficient algorithms. I want to apply these techniques to \new{compiler optimization and verification at Portland State}.
+
+\ut{While we established decidability with an EXPSPACE upper bound, this settled only decidability, not the exact complexity. Over the last year, through hypothesizing and testing, I proved that the problem is EXPSPACE-hard, which forms the core of my manuscript for ICALP 2027. This journey taught me a more general \textit{two-phase} procedure that I want to carry further in my research at Portland State. In the first phase, I form a hypothesis about an open question, such as the complexity of a problem, and try to adapt an existing procedure to fit it. In my case, the question was PSPACE membership versus EXPSPACE-hardness for safety of timed networks with multiple clocks. I started with PSPACE, as safety for the single-clock case is known to be PSPACE-complete~\cite{singleclock}, and tried to modify my FSTTCS algorithm to use only polynomial space. If that fails, I use the counterexamples that showed why the first phase does not work to guide the second phase, a proof of the other side: here, they showed me how polynomially many clocks can encode an exponential-size Turing machine tape~\cite{veith}, giving EXPSPACE-hardness.}
+
+\vspace{4pt}\ut{I also enjoy using theory from one field in another. Recently, I started to apply timed networks to concurrent zero-knowledge proofs. A proof that is zero-knowledge in a single session may no longer be zero-knowledge when many sessions run concurrently; to retain it, existing work imposes timing constraints based on each session's local clock~\cite{dns,goldreich}. I am starting to model these sessions as a timed network, since their number is unbounded: each session becomes a timed automaton, so checking the timing constraints reduces to safety of a parameterized timed network, decidable by our \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{\textcolor{optionalblue}{\textbf{FSTTCS 2025}}} result. This would give a mechanical, automated proof that such concurrent protocols remain zero-knowledge.}
+
+Earlier, at Aalborg University, I worked on strategy synthesis. I co-developed an on-the-fly algorithm for solving strictly alternating games and applied it to Petri net games (\href{https://doi.org/10.1007/978-3-030-51831-8_6}{\textcolor{optionalblue}{\textbf{Petri Nets 2020}}}). \ut{As I explain next, I would bring this experience with on-the-fly construction for infinite state spaces to program synthesis in the secure multiparty setting, for example, to stop the rewrite search once no cheaper circuit can remain.}
+
+% \newpage % restore once the red/teal duplicates are resolved (they overflow page 1)
+\par\vspace{6pt}
+\linespread{0.96}\selectfont
+\setlength{\parskip}{4pt}
+{\Large\bfseries Research Directions\par}
+\ut{\textbf{Synthesizing communication-cost-optimal MPC compilers.} In secure multiparty computation (MPC), parties jointly compute a function of their private inputs without revealing them; because every step executed under MPC requires encrypted communication, communication dominates the cost~\cite{mpc}. In two-party protocols such as Yao's garbled circuits, the function is represented as a Boolean circuit that one party encrypts and sends to the other, so communication cost depends directly on how the circuit is built~\cite{garbling,freexor,halfgates}. My goal is to synthesize communication-cost-optimal MPC compilers---a challenging synthesis problem, given that distributed synthesis against adversarial environments is undecidable in general~\cite{pnueli-rosner,kupferman-vardi}. To minimize overhead, an optimal compiler must decide which program components can execute locally on each party's machine~\cite{viaduct,acay} and rewrite the remaining Boolean circuit into a cheaper equivalent form.}
+
+\ut{Since choosing what runs locally is itself a choice among equivalent program representations, I want to explore whether a single e-graph search can optimize both decisions together. While rewriting and e-graphs have been applied to garbled circuits~\cite{garbling,mcgarnagle,cuttracing}, greedy rewriting commits to single replacements prematurely~\cite{garbling}, whereas full equality saturation in \texttt{egg}~\cite{egg} can blow up even on small circuits~\cite{cuttracing}---and stopping early leaves no guarantee that a cheaper circuit was not missed. Drawing on my work in on-the-fly strategy synthesis (\href{https://doi.org/10.1007/978-3-030-51831-8_6}{\textcolor{optionalblue}{\textbf{Petri Nets 2020}}}), which halts exploration once the outcome is guaranteed, I plan to develop certified stopping bounds for equality saturation~\cite{semantics} showing that no lower-cost circuit exists under a given rewrite system. I will also use \texttt{Ruler}~\cite{ruler} to synthesize rewrite rules tailored to garbling cost (verified via SAT) and generate machine-checkable equivalence certificates for the resulting circuit, for instance by replaying \texttt{egg}'s equivalence explanations~\cite{explanations}. Beyond equivalence, an MPC compiler must also preserve privacy: no rewrite or local step may reveal more about a party's input than the original program does. Here I would build on Professor Tolmach's work on formally secure compilation~\cite{secomp} and verified information-flow enforcement~\cite{micropolicies} to prove, in a proof assistant, that the compiler preserves both the function and its security guarantees. Finally, I will evaluate this pipeline on standard secure-computation benchmarks such as stable matching, measuring ciphertext count and optimization runtime~\cite{garbling}.}
+
+\vspace{2pt}{\large\bfseries Teaching and Community Engagement\par}
+\ut{At Aalborg University, I supervised a master's project on compiler design through problem-based learning, and during my PhD, I was a teaching assistant for both offerings of Swen Jacobs' course on Parameterized Verification, where I also taught a lecture on timed networks, and assisted in a seminar; I would bring this experience to mentoring students at Portland State. Inspired by my work and research discussions with groups at Oxford, CNRS, Aalborg, and in Germany, especially with Ocan Sankur, I would organize seminars across programming languages, verification, and security and be part of Portland State's research culture.}
+
+\vspace{2pt}{\large\bfseries Why a Second PhD at \new{Portland State}?\par}
+
+
+\ut{My research direction needs theory I have not yet studied in depth: the formal semantics of programming languages, the theory of term rewriting and e-graphs, and proof assistants for machine-checked, secure compilation. A second PhD would give me the time to learn these foundations properly through coursework while building on my verification experience. Portland State's Programming Languages and Verification group offers an excellent environment for this: Professor Tolmach's work on verified and formally secure compilation matches my goal of certifying that the synthesized compiler is both correct and private, and his courses on compilers, semantics, and theorem proving cover the foundations I need. }\ut{ If given the chance, with my background in verification as a foundation, I would be excited and grateful to pursue this research at Portland State.}
+
+\begingroup
+\linespread{0.86}\footnotesize
+\setlength{\columnsep}{9pt}
+\setlength{\labelsep}{3pt}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{1pt}{2pt}{\large\bfseries}}
+\makeatother
+\setlength{\multicolsep}{3pt}
+\renewcommand{\refname}{\large References}
+\begin{multicols}{2}
+\begin{thebibliography}{21}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+\bibitem{games} \hypersetup{urlcolor=optionalblue}\color{optionalblue}\textbf{S. L. Karra, K. G. Larsen, M. Mu{\~n}iz, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
+\bibitem{dtn} \hypersetup{urlcolor=optionalblue}\color{optionalblue}\textbf{\'E. Andr{\'e}, P. Eichler, S. Jacobs, and S. L. Karra.
+\href{https://doi.org/10.1007/978-3-031-50524-9_6}{Parameterized Verification of Disjunctive Timed Networks}. VMCAI, 2024.}
+\bibitem{invariants} \hypersetup{urlcolor=optionalblue}\color{optionalblue}\textbf{\'E. Andr{\'e}, S. Jacobs, S. L. Karra, and O. Sankur.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{Parameterized Verification of Timed Networks with Clock Invariants}. FSTTCS, 2025.}
+\bibitem{rail} \hypersetup{urlcolor=optionalblue}\color{optionalblue}\textbf{S. L. Karra, K. G. Larsen, F. Lorber, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
+\hypersetup{urlcolor=black}\color{black}\bibitem{pnueli-rosner} A. Pnueli and R. Rosner.
+\href{https://doi.org/10.1109/FSCS.1990.89597}{Distributed Reactive Systems Are Hard to Synthesize}. FOCS, 1990.
+\hypersetup{urlcolor=black}\color{black}\bibitem{kupferman-vardi} O. Kupferman and M. Y. Vardi.
+Synthesizing Distributed Systems. LICS, 2001.
+\hypersetup{urlcolor=black}\color{black}\bibitem{egg} M. Willsey et al.
+\href{https://doi.org/10.1145/3434304}{egg: Fast and Extensible Equality Saturation}. POPL, 2021.
+\hypersetup{urlcolor=black}\color{black}\bibitem{ruler} C. Nandi et al.
+\href{https://doi.org/10.1145/3485496}{Rewrite Rule Inference Using Equality Saturation}. OOPSLA, 2021.
+\hypersetup{urlcolor=black}\color{black}\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
+\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
+\hypersetup{urlcolor=black}\color{black}\bibitem{freexor} V. Kolesnikov and T. Schneider.
+\href{https://doi.org/10.1007/978-3-540-70583-3_40}{Improved Garbled Circuit: Free XOR Gates and Applications}. ICALP, 2008.
+\hypersetup{urlcolor=black}\color{black}\bibitem{halfgates} S. Zahur, M. Rosulek, and D. Evans.
+\href{https://doi.org/10.1007/978-3-662-46803-6_8}{Two Halves Make a Whole: Reducing Data Transfer in Garbled Circuits Using Half Gates}. EUROCRYPT, 2015.
+\hypersetup{urlcolor=black}\color{black}\bibitem{mcgarnagle}
+\href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
+\hypersetup{urlcolor=black}\color{black}\bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
+\href{https://arxiv.org/abs/2506.12883}{Cut Tracing with E-Graphs for Boolean FHE Circuit Synthesis}. EGRAPHS, 2025.
+\hypersetup{urlcolor=black}\color{black}\bibitem{alur-dill} R. Alur and D. L. Dill.
+\href{https://doi.org/10.1016/0304-3975(94)90010-8}{A Theory of Timed Automata}. Theoretical Computer Science, 1994.
+\hypersetup{urlcolor=black}\color{black}\bibitem{singleclock} P. A. Abdulla et al.
+\href{https://doi.org/10.4230/LIPIcs.CONCUR.2018.6}{Universal Safety for Timed Petri Nets is PSPACE-complete}. CONCUR, 2018.
+\hypersetup{urlcolor=black}\color{black}\bibitem{veith} H. Veith.
+\href{https://doi.org/10.1006/inco.1997.2696}{Succinct Representation, Leaf Languages, and Projection Reductions}. \emph{Information and Computation}, 142(2):207--236, 1998.
+\hypersetup{urlcolor=black}\color{black}\bibitem{dns} C. Dwork, M. Naor, and A. Sahai.
+\href{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/time_abs.html}{Concurrent Zero-Knowledge}. STOC, 1998.
+\hypersetup{urlcolor=black}\color{black}\bibitem{goldreich} O. Goldreich.
+\href{https://www.wisdom.weizmann.ac.il/~oded/PSX/concZK.pdf}{Concurrent Zero-Knowledge With Timing, Revisited}. 2002.
+\hypersetup{urlcolor=black}\color{black}\bibitem{semantics} D. Suciu, Y. R. Wang, and Y. Zhang.
+\href{https://doi.org/10.4230/LIPIcs.ICDT.2025.11}{Semantic Foundations of Equality Saturation}. ICDT, 2025.
+\hypersetup{urlcolor=black}\color{black}\bibitem{explanations} \texttt{egg} documentation.
+\href{https://docs.rs/egg/latest/egg/tutorials/_03_explanations/index.html}{Explanations tutorial}.
+\hypersetup{urlcolor=black}\color{black}\bibitem{acay} C. Acay, J. Gancher, R. Recto, and A. C. Myers.
+\href{https://doi.org/10.1109/CSF61375.2024.00021}{Secure Synthesis of Distributed Cryptographic Applications}. CSF, 2024.
+\hypersetup{urlcolor=black}\color{black}\bibitem{mpc} D. Evans, V. Kolesnikov, and M. Rosulek.
+\href{https://doi.org/10.1561/3300000019}{A Pragmatic Introduction to Secure Multi-Party Computation}. Now Publishers, 2018.
+\hypersetup{urlcolor=black}\color{black}\bibitem{viaduct} C. Acay, R. Recto, J. Gancher, A. C. Myers, and E. Shi.
+\href{https://www.cs.cornell.edu/andru/papers/viaduct/}{Viaduct: An Extensible, Optimizing Compiler for Secure Distributed Programs}. PLDI, 2021.
+\hypersetup{urlcolor=black}\color{black}\bibitem{secomp} J. Thibault, R. Blanco, D. Lee, S. Argo, A. Azevedo de Amorim, A. L. Georges, C. Hri{\c{t}}cu, and A. Tolmach.
+\href{https://web.cecs.pdx.edu/~apt/ccs24.pdf}{SECOMP: Formally Secure Compilation of Compartmentalized C Programs}. CCS, 2024.
+\hypersetup{urlcolor=black}\color{black}\bibitem{micropolicies} A. Azevedo de Amorim, M. D{\'e}n{\`e}s, N. Giannarakis, C. Hri{\c{t}}cu, B. C. Pierce, A. Spector-Zabusky, and A. Tolmach.
+Micro-Policies: Formally Verified, Tag-Based Security Monitors. IEEE S\&P, 2015.
+\end{thebibliography}
+\end{multicols}
+\endgroup
+
+\end{document}
