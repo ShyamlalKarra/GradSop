@@ -9,6 +9,7 @@ Rule: whenever one SoP is edited, open the other and check whether the same chan
 Markers:
 - In the UW file, `\ut{...}` (purple) = text to carry over to UT.
 - In the UT file, `\uw{...}` (purple) = text to carry over to UW.
+- `\added{...}` (purple, UT) = newly added text for Shyam to review.
 - `\old{...}` (red, struck) / `\new{...}` (teal) = pending edits for Shyam to accept.
 
 Advisor paragraph (paragraph 2): UW = Tatlock (egg, Ruler); UT = Dillig (SyPet, Revamp).
