@@ -18,3 +18,6 @@ Both must stay at 2 pages; build with `pdflatex <file>.tex` inside the school fo
 "I" vs "we" (Shyam's rule, both SoPs): joint work (VMCAI 2024, FSTTCS 2025, RSSRail 2019,
 Petri Nets 2020) is "we" / "my coauthors and I"; "I" only for work Shyam did alone
 (e.g. the EXPSPACE-hardness proof). Check every claim sentence against this.
+
+After every edit: rebuild, push, and send the PDF to Shyam rendered (display=render) so the
+latest version opens in the side panel.
