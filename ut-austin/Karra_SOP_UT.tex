@@ -27,7 +27,7 @@
 As a researcher, I develop methods for ensuring that software operates safely and behaves as intended. Generative AI makes software changes easier to produce, which can widen the gap between how quickly I can generate code and how quickly I can establish that it meets its requirements~\cite{verification-debt}. This gap makes it more pressing to develop methods that provide guarantees about software behavior. A \emph{specification} states what the software is required to do. \emph{Program verification} checks whether an existing program satisfies its specification, while \emph{program synthesis} uses the specification to guide the construction of a program that satisfies it. 
 
 
-\added{I am applying to UT Austin to pursue a second PhD with Professor I\c{s}\i{}l Dillig, using program analysis and synthesis to build software that behaves as intended. My work so far has focused on formally verifying different kinds of safety properties of concurrent systems: in the presence of an adversarial environment~\mycite{games}, in time-sensitive settings~\mycite{dtn,invariants}, and in settings that combine both~\mycite{rail}. Building on this work, I am eager to take on harder and more ambitious problems, where the goal is to construct correct programs rather than only check them. My initial direction is to synthesize secure computations that need less communication by building on her \texttt{SyPet}~\cite{sypet}: its type-directed search over library calls could decide which steps each party runs locally and which it runs jointly under secure multiparty computation. My work on Petri-net games at Aalborg~\mycite{games} prepares me for this search.}
+\added{My work so far has focused on formally verifying different kinds of safety properties of concurrent systems: in the presence of an adversarial environment~\mycite{games}, in time-sensitive settings~\mycite{dtn,invariants}, and in settings that combine both~\mycite{rail}. Building on this work, I am applying to UT Austin to pursue a second PhD with Professor I\c{s}\i{}l Dillig on a more ambitious problem: synthesizing programs automatically rather than only verifying them. Synthesis is much harder; for distributed systems facing an adversarial environment, it is undecidable in general~\cite{pnueli-rosner,kupferman-vardi}. As an initial direction, I will synthesize secure multiparty computations that need less communication by building on her \texttt{SyPet}~\cite{sypet}: its type-directed search over library calls could decide which steps each party runs locally and which it runs jointly, in the spirit of recent work on secure synthesis of distributed cryptographic applications~\cite{acay}.}
 
 \enlargethispage{27pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
 
@@ -87,6 +87,10 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
 \bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
 \href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
+\bibitem{pnueli-rosner} A. Pnueli and R. Rosner.
+\href{https://doi.org/10.1109/FSCS.1990.89597}{Distributed Reactive Systems Are Hard to Synthesize}. FOCS, 1990.
+\bibitem{kupferman-vardi} O. Kupferman and M. Y. Vardi.
+Synthesizing Distributed Systems. LICS, 2001.
 \bibitem{mpc} D. Evans, V. Kolesnikov, and M. Rosulek.
 \href{https://doi.org/10.1561/3300000019}{A Pragmatic Introduction to Secure Multi-Party Computation}. Now Publishers, 2018.
 \bibitem{viaduct} C. Acay, R. Recto, J. Gancher, A. C. Myers, and E. Shi.
