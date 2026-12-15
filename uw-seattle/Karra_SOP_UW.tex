@@ -42,7 +42,7 @@ Earlier, at Aalborg University, I worked on strategy synthesis. \textcolor{param
 \linespread{0.88}\enlargethispage{15pt}\selectfont
 \setlength{\parskip}{1.4pt}
 {\Large\bfseries Research Directions\par}
-\ut{\textbf{Certified rewriting for secure computation.} In secure multiparty computation (MPC), parties jointly compute a function of their private inputs, for example which of two bids is higher, without revealing those inputs. One of the main ways to run two-party MPC is Yao's garbled circuits, and I focus on them because their cost is tied directly to the number of AND gates in the circuit. In garbled-circuit protocols, the function is a Boolean circuit that one party encrypts and sends to the other, so the cost is communication: with Free-XOR and half-gates, XOR gates are free and each AND gate costs two ciphertexts~\cite{garbling}. My goal is to synthesize, from a given circuit, an equivalent circuit with fewer AND gates. Greedy rewriting commits to one replacement at a time, so an early choice can block a better one~\cite{garbling}; the e-graphs of Professor Tatlock's \texttt{egg} avoid this by keeping all equivalent forms at once~\cite{egg}, but full equality saturation can blow up even on small circuits~\cite{cuttracing}, and stopping early gives no guarantee that a cheaper circuit was not missed. I want to find when the search can stop with a certified lower bound showing that no cheaper circuit exists under the given rewrite rules, building on termination conditions for equality saturation~\cite{semantics}, and to use his \texttt{Ruler}~\cite{ruler} to synthesize rewrite rules tuned to garbling cost, each checked by a SAT solver. Following Professor Erbsen's Fiat Cryptography, where cryptographic code is produced by a compiler with machine-checked proofs~\cite{fiat}, I want the optimized circuit to come with a checkable certificate that it computes the original function, for example by replaying \texttt{egg}'s equivalence explanations~\cite{explanations}. I would evaluate this on secure-computation benchmarks such as stable matching, measuring ciphertext count and optimization time~\cite{garbling}.}
+\ut{\textbf{Certified rewriting for secure computation.} In secure multiparty computation (MPC), parties jointly compute a function of their private inputs, for example which of two bids is higher, without revealing those inputs. One of the main ways to run two-party MPC is Yao's garbled circuits, and I focus on them because their cost is tied directly to the number of AND gates in the circuit. In garbled-circuit protocols, the function is a Boolean circuit that one party encrypts and sends to the other, so the cost is communication: with Free-XOR and half-gates, XOR gates are free and each AND gate costs two ciphertexts~\cite{garbling}\ut{\cite{freexor,halfgates}}. My goal is to synthesize, from a given circuit, an equivalent circuit with fewer AND gates. Greedy rewriting commits to one replacement at a time, so an early choice can block a better one~\cite{garbling}; the e-graphs of Professor Tatlock's \texttt{egg} avoid this by keeping all equivalent forms at once~\cite{egg}, but full equality saturation can blow up even on small circuits~\cite{cuttracing}, and stopping early gives no guarantee that a cheaper circuit was not missed. I want to find when the search can stop with a certified lower bound showing that no cheaper circuit exists under the given rewrite rules, building on termination conditions for equality saturation~\cite{semantics}, and to use his \texttt{Ruler}~\cite{ruler} to synthesize rewrite rules tuned to garbling cost, each checked by a SAT solver. Following Professor Erbsen's Fiat Cryptography, where cryptographic code is produced by a compiler with machine-checked proofs~\cite{fiat}, I want the optimized circuit to come with a checkable certificate that it computes the original function, for example by replaying \texttt{egg}'s equivalence explanations~\cite{explanations}. I would evaluate this on secure-computation benchmarks such as stable matching, measuring ciphertext count and optimization time~\cite{garbling}.}
 
 \old{Among the directions I would like to explore, I would focus first on \textbf{knowing when to stop rewrite search for garbled circuits}.}
 
@@ -77,7 +77,7 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \setlength{\multicolsep}{3pt}
 \renewcommand{\refname}{\large References}
 \begin{multicols}{2}
-\begin{thebibliography}{18}
+\begin{thebibliography}{20}
 \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
 \setlength{\parsep}{0pt}
 \interlinepenalty=10000
@@ -99,6 +99,10 @@ Synthesizing Distributed Systems. LICS, 2001.
 \href{https://doi.org/10.1145/3485496}{Rewrite Rule Inference Using Equality Saturation}. OOPSLA, 2021.
 \bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
 \href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
+\bibitem{freexor} V. Kolesnikov and T. Schneider.
+\href{https://doi.org/10.1007/978-3-540-70583-3_40}{Improved Garbled Circuit: Free XOR Gates and Applications}. ICALP, 2008.
+\bibitem{halfgates} S. Zahur, M. Rosulek, and D. Evans.
+\href{https://doi.org/10.1007/978-3-662-46803-6_8}{Two Halves Make a Whole: Reducing Data Transfer in Garbled Circuits Using Half Gates}. EUROCRYPT, 2015.
 \bibitem{mcgarnagle}
 \href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
 \bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
