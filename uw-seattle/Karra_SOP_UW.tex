@@ -22,9 +22,9 @@
   Shyam Lal Karra \quad \textbar{} \quad University of Washington, Allen School \quad \textbar{} \quad Autumn 2027
 \par}\vspace{1pt}
 
-As a researcher, I want to develop methods for designing software that operates safely and behaves as intended. \ut{In particular, I want to focus on secure multiparty computation, which can benefit from advances in program synthesis. It lets parties compute on private data, for example to decide which of two bids is higher without revealing either bid, but it is expensive. Many protocols evaluate the computation as a Boolean circuit, so the cost depends on the circuit's shape: with garbled circuits, XOR gates are free while each AND gate costs two ciphertexts to send~\cite{garbling}. Synthesizing a cheaper circuit that computes the same function is therefore a problem in which guarantees matter: the optimized circuit must compute exactly the original function, and I want to know when no cheaper one remains.}
+As a researcher, I develop methods for ensuring that software operates safely and behaves as intended. \emph{Program verification} checks whether an existing program satisfies its specification, while \emph{program synthesis} and optimization construct or transform programs so that they satisfy it.
 
-What excites me about Professor Zachary Tatlock's work on \texttt{egg} and \texttt{Ruler} is that it gives rewriting the right tools for this problem: e-graphs keep many equivalent programs at once, so no rewrite commits too early, and equality saturation can infer the rewrite rules themselves~\cite{egg,ruler}. Logic rewriting and e-graphs have already been applied to such circuits~\cite{garbling,mcgarnagle,cuttracing}; what is missing is a guarantee about when the search can stop. At UW, I hope to work with Professor Tatlock on verified program optimization for secure-computation circuits. When can rewrite search stop with a guarantee that no cheaper circuit remains? Can rewrite rules synthesized for garbling cost be validated so that a compiler can use them safely? My PhD taught me to build sound and complete abstractions, the kind of guarantee my first question needs.
+\ut{My work so far has focused on formally verifying different kinds of safety properties of concurrent systems: in the presence of an adversarial environment~\cite{games}, in time-sensitive settings~\cite{dtn,invariants}, and in settings that combine both~\cite{rail}. Building on this work, I am applying to UW to pursue a second PhD on a more ambitious problem: not only verifying programs but transforming them into cheaper ones with guarantees. I hope to work with Professor Zachary Tatlock, whose work on \texttt{egg} and \texttt{Ruler} gives rewriting the right tools: e-graphs keep many equivalent programs at once, so no rewrite commits too early, and equality saturation can infer the rewrite rules themselves~\cite{egg,ruler}. As an initial direction, I will apply these techniques to secure multiparty computation, where parties compute on private data and the cost depends on the shape of the Boolean circuit: with garbled circuits, XOR gates are free while each AND gate costs two ciphertexts~\cite{garbling}. Rewriting and e-graphs have already been applied to such circuits~\cite{garbling,mcgarnagle,cuttracing}; what is missing is a guarantee about when the search can stop with no cheaper circuit left.}
 
 \enlargethispage{27pt}\par{\Large\bfseries Research Background}\par\vspace{4pt}
 
@@ -84,32 +84,32 @@ At Aalborg University, I supervised a master's project on compiler design throug
 \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{0pt}
 \setlength{\parsep}{0pt}
 \interlinepenalty=10000
-\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
-\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
+\bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
+\bibitem{dtn} \textbf{\'E. Andr\'e, P. Eichler, S. Jacobs, and S. L. Karra.
+\href{https://doi.org/10.1007/978-3-031-50524-9_6}{Parameterized Verification of Disjunctive Timed Networks}. VMCAI, 2024.}
+\bibitem{invariants} \textbf{\'E. Andr\'e, S. Jacobs, S. L. Karra, and O. Sankur.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{Parameterized Verification of Timed Networks with Clock Invariants}. FSTTCS, 2025.}
+\bibitem{rail} \textbf{S. L. Karra, K. G. Larsen, F. Lorber, and J. Srba.
+\href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
 \bibitem{egg} M. Willsey et al.
 \href{https://doi.org/10.1145/3434304}{egg: Fast and Extensible Equality Saturation}. POPL, 2021.
 \bibitem{ruler} C. Nandi et al.
 \href{https://doi.org/10.1145/3485496}{Rewrite Rule Inference Using Equality Saturation}. OOPSLA, 2021.
+\bibitem{garbling} M. Yu, D. S. Marakkalage, and G. De Micheli.
+\href{https://doi.org/10.3390/cryptography7040061}{Garbled Circuits Reimagined: Logic Synthesis Unleashes Efficient Secure Computation}. Cryptography, 7(4), 2023.
 \bibitem{mcgarnagle}
 \href{https://github.com/lermchair/mcgarnagle}{McGarnagle: An Optimizer for Yao's Garbled Circuits}. Software prototype.
 \bibitem{cuttracing} J. de Castelnau, M. Yu, and G. De Micheli.
 \href{https://arxiv.org/abs/2506.12883}{Cut Tracing with E-Graphs for Boolean FHE Circuit Synthesis}. EGRAPHS, 2025.
 \bibitem{alur-dill} R. Alur and D. L. Dill.
 \href{https://doi.org/10.1016/0304-3975(94)90010-8}{A Theory of Timed Automata}. Theoretical Computer Science, 1994.
-\bibitem{invariants} \textbf{\'E. Andr\'e, S. Jacobs, S. L. Karra, and O. Sankur.
-\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.8}{Parameterized Verification of Timed Networks with Clock Invariants}. FSTTCS, 2025.}
-\bibitem{dtn} \textbf{\'E. Andr\'e, P. Eichler, S. Jacobs, and S. L. Karra.
-\href{https://doi.org/10.1007/978-3-031-50524-9_6}{Parameterized Verification of Disjunctive Timed Networks}. VMCAI, 2024.}
 \bibitem{singleclock} P. A. Abdulla et al.
 \href{https://doi.org/10.4230/LIPIcs.CONCUR.2018.6}{Universal Safety for Timed Petri Nets is PSPACE-complete}. CONCUR, 2018.
 \bibitem{dns} C. Dwork, M. Naor, and A. Sahai.
 \href{https://www.wisdom.weizmann.ac.il/~naor/PAPERS/time_abs.html}{Concurrent Zero-Knowledge}. STOC, 1998.
 \bibitem{goldreich} O. Goldreich.
 \href{https://www.wisdom.weizmann.ac.il/~oded/PSX/concZK.pdf}{Concurrent Zero-Knowledge With Timing, Revisited}. 2002.
-\bibitem{rail} \textbf{S. L. Karra, K. G. Larsen, F. Lorber, and J. Srba.
-\href{https://doi.org/10.1007/978-3-030-18744-6_7}{Safe and Time-Optimal Control for Railway Games}. RSSRail, 2019.}
-\bibitem{games} \textbf{S. L. Karra, K. G. Larsen, M. Mu\~niz, and J. Srba.
-\href{https://doi.org/10.1007/978-3-030-51831-8_6}{On-the-Fly Synthesis for Strictly Alternating Games}. Petri Nets, 2020.}
 \bibitem{semantics} D. Suciu, Y. R. Wang, and Y. Zhang.
 \href{https://doi.org/10.4230/LIPIcs.ICDT.2025.11}{Semantic Foundations of Equality Saturation}. ICDT, 2025.
 \bibitem{explanations} \texttt{egg} documentation.
